@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+openai
+python-dotenv
+pydantic
+ALSHIFA_API_KEY=pick-a-long-random-string
+ALSHIFA_WEBHOOK_SECRET=another-random-string

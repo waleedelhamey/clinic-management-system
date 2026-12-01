@@ -1,0 +1,13 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+env/
+__pycache__/
+*.pyc
+
+# Application data
+appointments.csv
+businesses/*/appointments.csv

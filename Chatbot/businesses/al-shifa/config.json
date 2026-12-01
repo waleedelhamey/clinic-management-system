@@ -1,0 +1,49 @@
+{
+  "id": "al-shifa",
+  "api_key_env": "ALSHIFA_API_KEY",
+  "business_type": "dental clinic",
+  "location_context": "Nouakchott, Mauritania",
+  "name": { "en": "Al-Shifa Dental Clinic", "ar": "عيادة الشفاء لطب الأسنان" },
+  "languages": ["en", "ar"],
+  "allowed_origins": ["*"],
+
+  "rules": [
+    "NEVER give medical advice, diagnoses, or medication recommendations.",
+    "If asked for medical advice, refuse politely and redirect to the dentist/phone.",
+    "If a service price is null, say the price is given after a consultation (on quote)."
+  ],
+
+  "knowledge": {
+    "location": { "en": "Avenue Gamal Abdel Nasser, Tevragh Zeina, Nouakchott", "ar": "شارع جمال عبد الناصر، تفرغ زينة، نواكشوط" },
+    "phone": "+222 45 25 25 25",
+    "emergency_phone": "+222 46 00 00 00",
+    "hours": { "en": "Sun-Thu: 9:00-18:00 | Fri: 9:00-12:00 | Sat: Closed", "ar": "الأحد-الخميس: 9:00-18:00 | الجمعة: 9:00-12:00 | السبت: مغلق" },
+    "services": [
+      { "en": "Consultation", "ar": "استشارة", "price_mru": 500 },
+      { "en": "Teeth Cleaning", "ar": "تنظيف الأسنان", "price_mru": 2000 },
+      { "en": "Orthodontics (quote)", "ar": "تقويم الأسنان (عرض سعر)", "price_mru": null }
+    ]
+  },
+
+  "booking": {
+    "enabled": true,
+    "fields": ["name", "phone", "datetime", "service"],
+    "webhook_url": null,
+    "webhook_secret_env": "ALSHIFA_WEBHOOK_SECRET"
+  },
+
+  "safety": {
+    "block_keywords": ["pain", "medicine", "antibiotic", "ألم", "دواء", "مضاد حيوي"]
+  },
+
+  "messages": {
+    "medical_refusal": {
+      "en": "I cannot provide medical advice. Our dentists will answer you personally: {phone}",
+      "ar": "لا أستطيع تقديم نصائح طبية. سيجيبك أطباؤنا شخصياً: {phone}"
+    },
+    "booking_failed": {
+      "en": "Sorry, we couldn't save the request. Please call us at {phone}.",
+      "ar": "عذراً، لم نتمكن من تسجيل الطلب. يرجى الاتصال بنا على {phone}."
+    }
+  }
+}
